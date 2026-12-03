@@ -1,0 +1,29 @@
+name: tapferry_flutter_plugin
+description: TapFerry 딥링크 SDK for Flutter - 네이티브 SDK 기반 브릿지 플러그인
+version: 1.0.0
+homepage: https://tapferry.com
+repository: https://github.com/aresjoydev/tapferry-flutter-sdk
+issue_tracker: https://github.com/aresjoydev/tapferry-flutter-sdk/issues
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^22.7.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.tapferry.flutter
+        pluginClass: TapFerryFlutterPlugin
+      ios:
+        pluginClass: TapFerryFlutterPlugin

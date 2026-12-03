@@ -1,0 +1,22 @@
+PODS:
+  - Flutter (1.0.0)
+  - tapferry_flutter_plugin (3.2.9):
+    - Flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - tapferry_flutter_plugin (from `.symlinks/plugins/tapferry_flutter_plugin/ios`)
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  tapferry_flutter_plugin:
+    :path: ".symlinks/plugins/tapferry_flutter_plugin/ios"
+
+SPEC CHECKSUMS:
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  tapferry_flutter_plugin: d531657c6bb4850d1c6819f454aac3acc95afa10
+
+PODFILE CHECKSUM: 3c63482e143d1b91d2d2560aee9fb04ecc74ac7e
+
+COCOAPODS: 1.16.2

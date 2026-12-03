@@ -1,0 +1,73 @@
+group 'com.tapferry.flutter'
+version '2.0.0'
+
+buildscript {
+    // kotlin { compilerOptions {} } 블록은 KGP 2.0+ 필요 (앱 빌드 시에는 앱 쪽 KGP 가 우선 적용됨)
+    ext.kotlin_version = '2.2.20'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.1.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+// 이 플러그인 모듈만 Kotlin 증분 컴파일을 끈다 (앱 모듈에는 영향 없음).
+// 플러그인 업그레이드로 pub 캐시 경로(tapferry_flutter_plugin-x.y.z)가 바뀌면, 소스 내용이 같을 때
+// 증분 컴파일이 이전 경로의 소스를 "삭제됨"으로 보고 출력 클래스를 비워 버린다
+// (→ GeneratedPluginRegistrant 의 cannot find symbol, flutter clean 전까지 복구 안 됨).
+// KGP 는 태스크 설정 시 이 값을 project extra properties 에서 먼저 읽는다. 소스가 작아 전체 재컴파일 비용은 무시할 수준.
+ext['kotlin.incremental'] = 'false'
+
+def pluginRepo = "file://${project.projectDir}/repo"
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url pluginRepo
+        }
+    }
+}
+
+// Built-in Kotlin 대응: KGP(kotlin-android)를 플러그인에서 직접 적용하지 않는다.
+// - AGP 9+ & android.builtInKotlin=true : AGP 내장 Kotlin 이 컴파일
+// - AGP 8 또는 android.builtInKotlin=false : Flutter Gradle Plugin(3.44+)이 KGP 를 대신 적용
+// https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.tapferry.flutter'
+    // 번들 AAR(com.tapferry:sdk:local)이 minCompileSdk=36 을 요구 — AGP 9 는 라이브러리 모듈에서도 이를 검사함
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 21
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
+    }
+}
+
+dependencies {
+    // 네이티브 TapFerry Android SDK (로컬 Maven)
+    implementation 'com.tapferry:sdk:local@aar'
+
+    // AAR 내부의 transitive 의존성
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}

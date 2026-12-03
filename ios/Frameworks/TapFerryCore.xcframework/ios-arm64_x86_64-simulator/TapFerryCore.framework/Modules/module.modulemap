@@ -1,0 +1,4 @@
+framework module TapFerryCore {
+  header "TapFerryCore-Swift.h"
+  requires objc
+}
